@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOV Enterprises LLP — Diversified Holding Company</title>
+<meta name="description" content="KOV Enterprises LLP is a diversified holding company powering ventures across Technology, SaaS, EdTech, and Transit.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: {
+            DEFAULT: '#0B1626',
+            50:  '#EEF1F5',
+            100: '#D7DEE9',
+            200: '#AFBFD6',
+            300: '#8098BB',
+            400: '#4E6690',
+            500: '#2C4166',
+            600: '#1D2E4B',
+            700: '#16233B',
+            800: '#101A2C',
+            900: '#0B1626',
+            950: '#070E1A'
+          },
+          paper: '#F5F6F4',
+          emerald: {
+            DEFAULT: '#12896B',
+            light: '#1FAE86',
+            dark: '#0B5F4C'
+          },
+          bronze: {
+            DEFAULT: '#A9824C',
+            light: '#C9A876'
+          }
+        },
+        fontFamily: {
+          display: ['"Fraunces"', 'Georgia', 'serif'],
+          sans: ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace']
+        },
+        letterSpacing: {
+          widest2: '0.28em'
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { background-color: #F5F6F4; }
+
+  ::selection { background-color: #12896B; color: #F5F6F4; }
+
+  :focus-visible {
+    outline: 2px solid #1FAE86;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Ticker tape */
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 38s linear infinite;
+  }
+  @keyframes ticker-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Ledger card hover lift */
+  .ledger-card {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .ledger-card:hover {
+    transform: translateY(-6px);
+    border-color: #1FAE86;
+    box-shadow: 0 24px 48px -20px rgba(11, 22, 38, 0.35);
+  }
+
+  /* nav underline */
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -6px;
+    height: 1px;
+    background: #1FAE86;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .nav-link:hover::after,
+  .nav-link.active::after { transform: scaleX(1); }
+  .nav-link.active { color: #F5F6F4; }
+
+  .mono-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.14em;
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  }
+  .fade-up.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* mobile menu */
+  #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  #mobile-menu.open { max-height: 480px; }
+
+  .hero-grid-bg {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .ticker-track { animation: none; }
+    .fade-up { transition: none; opacity: 1; transform: none; }
+    .ledger-card { transition: none; }
+  }
+</style>
+</head>
+
+<body class="bg-paper text-navy-900 font-sans antialiased">
+
+<!-- ============ NAV ============ -->
+<header id="top" class="fixed top-0 inset-x-0 z-50 bg-navy-900/95 backdrop-blur border-b border-white/10">
+  <nav class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex items-center justify-between h-20">
+      <a href="#top" class="flex items-baseline gap-2 group">
+        <span class="font-display font-semibold text-2xl text-paper tracking-tight">KOV</span>
+        <span class="mono-tag text-[10px] text-emerald-light uppercase">Enterprises LLP</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-10">
+        <a href="#top" class="nav-link active mono-tag text-[11px] uppercase text-navy-100 hover:text-paper transition-colors">Home</a>
+        <a href="#ecosystem" class="nav-link mono-tag text-[11px] uppercase text-navy-100 hover:text-paper transition-colors">Our Ecosystem</a>
+        <a href="#governance" class="nav-link mono-tag text-[11px] uppercase text-navy-100 hover:text-paper transition-colors">Corporate Governance</a>
+        <a href="#careers" class="nav-link mono-tag text-[11px] uppercase text-navy-100 hover:text-paper transition-colors">Careers &amp; Partnerships</a>
+        <a href="#contact" class="ml-2 inline-flex items-center gap-2 bg-emerald hover:bg-emerald-light text-paper text-[11px] mono-tag uppercase px-5 py-2.5 rounded-sm transition-colors">
+          Contact
+        </a>
+      </div>
+
+      <button id="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden relative w-9 h-9 flex flex-col items-center justify-center gap-[5px]">
+        <span class="menu-bar block w-6 h-[1.5px] bg-paper transition-all duration-300"></span>
+        <span class="menu-bar block w-6 h-[1.5px] bg-paper transition-all duration-300"></span>
+        <span class="menu-bar block w-6 h-[1.5px] bg-paper transition-all duration-300"></span>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="md:hidden border-t border-white/10">
+      <div class="flex flex-col py-4 gap-1">
+        <a href="#top" class="mobile-link mono-tag text-xs uppercase text-navy-100 hover:text-paper hover:bg-white/5 px-2 py-3 rounded transition-colors">Home</a>
+        <a href="#ecosystem" class="mobile-link mono-tag text-xs uppercase text-navy-100 hover:text-paper hover:bg-white/5 px-2 py-3 rounded transition-colors">Our Ecosystem</a>
+        <a href="#governance" class="mobile-link mono-tag text-xs uppercase text-navy-100 hover:text-paper hover:bg-white/5 px-2 py-3 rounded transition-colors">Corporate Governance</a>
+        <a href="#careers" class="mobile-link mono-tag text-xs uppercase text-navy-100 hover:text-paper hover:bg-white/5 px-2 py-3 rounded transition-colors">Careers &amp; Partnerships</a>
+        <a href="#contact" class="mobile-link mono-tag text-xs uppercase text-navy-100 hover:text-paper hover:bg-white/5 px-2 py-3 rounded transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="relative bg-navy-900 pt-20 overflow-hidden">
+  <div class="absolute inset-0 hero-grid-bg opacity-40 pointer-events-none"></div>
+  <div class="absolute -top-40 -right-40 w-[560px] h-[560px] rounded-full bg-emerald/10 blur-[120px] pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10 pt-20 pb-16 lg:pt-28 lg:pb-24 grid lg:grid-cols-12 gap-14 items-center">
+    <div class="lg:col-span-7">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="h-px w-8 bg-emerald-light"></span>
+        <span class="mono-tag text-[11px] uppercase tracking-widest2 text-emerald-light">A Diversified Holding Company</span>
+      </div>
+
+      <h1 class="font-display font-semibold text-[2.6rem] leading-[1.08] sm:text-6xl lg:text-[4.2rem] lg:leading-[1.05] text-paper tracking-tight">
+        Engineering innovation across
+        <span class="italic font-normal text-navy-100">Software,</span>
+        <span class="italic font-normal text-navy-100">Education,</span>
+        and <span class="italic font-normal text-emerald-light">Logistics.</span>
+      </h1>
+
+      <p class="mt-8 text-lg text-navy-100/90 max-w-xl leading-relaxed">
+        KOV Enterprises LLP is a diversified holding company that builds, owns, and scales
+        independent enterprises across technology, SaaS, EdTech, and mobility — powering
+        modern businesses with disciplined governance and enterprise-grade infrastructure.
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a href="#ecosystem" class="inline-flex items-center gap-2 bg-emerald hover:bg-emerald-light text-paper px-7 py-3.5 text-sm font-medium rounded-sm transition-colors">
+          Explore Our Ecosystem
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="#governance" class="inline-flex items-center gap-2 border border-white/20 hover:border-emerald-light text-paper px-7 py-3.5 text-sm font-medium rounded-sm transition-colors">
+          Our Governance
+        </a>
+      </div>
+    </div>
+
+    <!-- Ledger preview panel (signature motif) -->
+    <div class="lg:col-span-5">
+      <div class="bg-navy-700/60 border border-white/10 rounded-md backdrop-blur-sm">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+          <span class="mono-tag text-[10px] uppercase tracking-widest2 text-navy-200">Portfolio Ledger</span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-light animate-pulse"></span>
+            <span class="mono-tag text-[10px] text-emerald-light uppercase">Active</span>
+          </span>
+        </div>
+        <ul class="divide-y divide-white/10">
+          <li class="flex items-center justify-between px-5 py-4">
+            <div class="flex items-center gap-3">
+              <span class="mono-tag text-xs text-emerald-light">KOV</span>
+              <span class="text-sm text-paper">KOV Enterprises</span>
+            </div>
+            <span class="mono-tag text-[10px] uppercase text-navy-200 border border-white/15 px-2 py-0.5 rounded-sm">Tech</span>
+          </li>
+          <li class="flex items-center justify-between px-5 py-4">
+            <div class="flex items-center gap-3">
+              <span class="mono-tag text-xs text-emerald-light">LDK</span>
+              <span class="text-sm text-paper">Lead Klip</span>
+            </div>
+            <span class="mono-tag text-[10px] uppercase text-navy-200 border border-white/15 px-2 py-0.5 rounded-sm">SaaS</span>
+          </li>
+          <li class="flex items-center justify-between px-5 py-4">
+            <div class="flex items-center gap-3">
+              <span class="mono-tag text-xs text-emerald-light">MHT</span>
+              <span class="text-sm text-paper">MHTCETsimu.in</span>
+            </div>
+            <span class="mono-tag text-[10px] uppercase text-navy-200 border border-white/15 px-2 py-0.5 rounded-sm">EdTech</span>
+          </li>
+          <li class="flex items-center justify-between px-5 py-4">
+            <div class="flex items-center gap-3">
+              <span class="mono-tag text-xs text-emerald-light">KTR</span>
+              <span class="text-sm text-paper">KOV Travels</span>
+            </div>
+            <span class="mono-tag text-[10px] uppercase text-navy-200 border border-white/15 px-2 py-0.5 rounded-sm">Transit</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticker tape strip -->
+  <div class="relative border-t border-white/10 bg-navy-950 overflow-hidden">
+    <div class="ticker-track py-3">
+      <div class="flex items-center shrink-0">
+        <span class="mono-tag text-[11px] uppercase text-navy-200 px-8">KOV — Core IT &amp; Technology Consulting</span>
+        <span class="text-emerald-light/40">◆</span>
+        <span class="mono-tag text-[11px] uppercase text-navy-200 px-8">LDK — SaaS CRM for SMEs</span>
+        <span class="text-emerald-light/40">◆</span>
+        <span class="mono-tag text-[11px] uppercase text-navy-200 px-8">MHT — EdTech Exam Simulation</span>
+        <span class="text-emerald-light/40">◆</span>
+        <span class="mono-tag text-[11px] uppercase text-navy-200 px-8">KTR — Mumbai · Pune Mobility</span>
+        <span class="text-emerald-light/40">◆</span>
+      </div>
+      <div class="flex items-center shrink-0" aria-hidden="true">
+        <span class="mono-tag text-[11px] uppercase text-navy-200 px-8">KOV — Core IT &amp; Technology Consulting</span>
+        <span class="text-emerald-light/40">◆</span>
+        <span class="mono-tag text-[11px] uppercase text-navy-200 px-8">LDK — SaaS CRM for SMEs</span>
+        <span class="text-emerald-light/40">◆</span>
+        <span class="mono-tag text-[11px] uppercase text-navy-200 px-8">MHT — EdTech Exam Simulation</span>
+        <span class="text-emerald-light/40">◆</span>
+        <span class="mono-tag text-[11px] uppercase text-navy-200 px-8">KTR — Mumbai · Pune Mobility</span>
+        <span class="text-emerald-light/40">◆</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METRICS ============ -->
+<section class="bg-paper border-b border-navy-900/10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-navy-900/10 rounded-md overflow-hidden fade-up">
+      <div class="bg-paper px-8 py-10">
+        <div class="flex items-baseline gap-1">
+          <span class="font-display font-semibold text-5xl text-navy-900 counter" data-target="4">0</span>
+        </div>
+        <p class="mt-3 mono-tag text-[11px] uppercase tracking-widest2 text-navy-500">Distinct Verticals</p>
+      </div>
+      <div class="bg-paper px-8 py-10">
+        <div class="flex items-baseline gap-1">
+          <span class="font-display font-semibold text-5xl text-navy-900 counter" data-target="2">0</span>
+        </div>
+        <p class="mt-3 mono-tag text-[11px] uppercase tracking-widest2 text-navy-500">Major Metro Corridors Served</p>
+      </div>
+      <div class="bg-paper px-8 py-10">
+        <div class="flex items-baseline gap-1">
+          <span class="font-display font-semibold text-5xl text-navy-900">24/7</span>
+        </div>
+        <p class="mt-3 mono-tag text-[11px] uppercase tracking-widest2 text-navy-500">Enterprise-Grade Infrastructure</p>
+      </div>
+      <div class="bg-paper px-8 py-10">
+        <div class="flex items-baseline gap-1">
+          <span class="font-display font-semibold text-5xl text-navy-900 counter" data-target="100">0</span>
+          <span class="font-display font-semibold text-3xl text-navy-900">%</span>
+        </div>
+        <p class="mt-3 mono-tag text-[11px] uppercase tracking-widest2 text-navy-500">In-House Ownership &amp; Governance</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ECOSYSTEM ============ -->
+<section id="ecosystem" class="bg-white py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="max-w-2xl mb-16 fade-up">
+      <span class="mono-tag text-[11px] uppercase tracking-widest2 text-emerald">The Ecosystem</span>
+      <h2 class="mt-4 font-display font-semibold text-4xl lg:text-5xl text-navy-900 tracking-tight">
+        Four ventures. One holding discipline.
+      </h2>
+      <p class="mt-5 text-navy-500 text-lg leading-relaxed">
+        Each subsidiary operates as an independent enterprise with its own product, market,
+        and leadership — bound together by KOV's shared standards for engineering, governance,
+        and long-term ownership.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <!-- Brand 1: KOV Enterprises -->
+      <div class="ledger-card fade-up group bg-navy-900 border border-navy-900 rounded-md p-8 flex flex-col">
+        <div class="flex items-start justify-between">
+          <span class="mono-tag text-xs text-emerald-light border border-emerald-light/30 px-2.5 py-1 rounded-sm">KOV</span>
+          <span class="mono-tag text-[10px] uppercase tracking-widest2 text-navy-200">Technology</span>
+        </div>
+        <h3 class="mt-6 font-display font-semibold text-2xl text-paper">KOV Enterprises</h3>
+        <p class="mt-2 text-sm text-emerald-light/90">Core IT Solutions &amp; Technology Consulting</p>
+        <p class="mt-4 text-navy-100/80 text-sm leading-relaxed flex-1">
+          The founding practice of the group — delivering enterprise software engineering,
+          systems architecture, and technology consulting that the rest of the portfolio is
+          built on.
+        </p>
+        <a href="#" class="mt-8 inline-flex items-center gap-2 text-sm font-medium text-paper group-hover:text-emerald-light transition-colors">
+          Visit Subsidiary
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <!-- Brand 2: Lead Klip -->
+      <div class="ledger-card fade-up group bg-paper border border-navy-900/10 rounded-md p-8 flex flex-col">
+        <div class="flex items-start justify-between">
+          <span class="mono-tag text-xs text-emerald border border-emerald/30 px-2.5 py-1 rounded-sm">LDK</span>
+          <span class="mono-tag text-[10px] uppercase tracking-widest2 text-navy-500">SaaS · CRM</span>
+        </div>
+        <h3 class="mt-6 font-display font-semibold text-2xl text-navy-900">Lead Klip</h3>
+        <p class="mt-2 text-sm text-emerald">CRM Built for Small &amp; Medium Enterprises</p>
+        <p class="mt-4 text-navy-500 text-sm leading-relaxed flex-1">
+          A specialized SaaS CRM that gives SMEs the pipeline visibility and follow-up
+          discipline of an enterprise sales stack, without the enterprise complexity.
+        </p>
+        <a href="#" class="mt-8 inline-flex items-center gap-2 text-sm font-medium text-navy-900 group-hover:text-emerald transition-colors">
+          Visit Subsidiary
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <!-- Brand 3: MHTCETsimu.in -->
+      <div class="ledger-card fade-up group bg-paper border border-navy-900/10 rounded-md p-8 flex flex-col">
+        <div class="flex items-start justify-between">
+          <span class="mono-tag text-xs text-emerald border border-emerald/30 px-2.5 py-1 rounded-sm">MHT</span>
+          <span class="mono-tag text-[10px] uppercase tracking-widest2 text-navy-500">EdTech</span>
+        </div>
+        <h3 class="mt-6 font-display font-semibold text-2xl text-navy-900">MHTCETsimu.in</h3>
+        <p class="mt-2 text-sm text-emerald">MHT CET Entrance Exam Simulation</p>
+        <p class="mt-4 text-navy-500 text-sm leading-relaxed flex-1">
+          A targeted SaaS EdTech platform that helps students and parents simulate the
+          MHT CET entrance exam with realistic scoring, timing, and performance analytics.
+        </p>
+        <a href="#" class="mt-8 inline-flex items-center gap-2 text-sm font-medium text-navy-900 group-hover:text-emerald transition-colors">
+          Visit Subsidiary
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <!-- Brand 4: KOV Travels -->
+      <div class="ledger-card fade-up group bg-navy-900 border border-navy-900 rounded-md p-8 flex flex-col">
+        <div class="flex items-start justify-between">
+          <span class="mono-tag text-xs text-emerald-light border border-emerald-light/30 px-2.5 py-1 rounded-sm">KTR</span>
+          <span class="mono-tag text-[10px] uppercase tracking-widest2 text-navy-200">Transit</span>
+        </div>
+        <h3 class="mt-6 font-display font-semibold text-2xl text-paper">KOV Travels</h3>
+        <p class="mt-2 text-sm text-emerald-light/90">B2B &amp; B2C Cab Services — Mumbai · Pune</p>
+        <p class="mt-4 text-navy-100/80 text-sm leading-relaxed flex-1">
+          Reliable, professionally managed cab services for corporates and individual
+          travelers operating across the Mumbai and Pune metropolitan corridors.
+        </p>
+        <a href="#" class="mt-8 inline-flex items-center gap-2 text-sm font-medium text-paper group-hover:text-emerald-light transition-colors">
+          Visit Subsidiary
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ GOVERNANCE ============ -->
+<section id="governance" class="bg-navy-900 py-24 lg:py-32 relative overflow-hidden">
+  <div class="absolute -bottom-32 -left-32 w-[480px] h-[480px] rounded-full bg-emerald/10 blur-[120px] pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-16">
+    <div class="lg:col-span-5 fade-up">
+      <span class="mono-tag text-[11px] uppercase tracking-widest2 text-emerald-light">Corporate Governance</span>
+      <h2 class="mt-4 font-display font-semibold text-4xl lg:text-5xl text-paper tracking-tight leading-tight">
+        Governed for the long term.
+      </h2>
+      <p class="mt-6 text-navy-100/80 leading-relaxed">
+        KOV Enterprises LLP operates as a lean, partnership-governed holding structure.
+        Each subsidiary retains operational autonomy over product and hiring decisions,
+        while the parent LLP sets shared standards for financial discipline, engineering
+        quality, and brand integrity across the portfolio. Strategic capital allocation,
+        governance oversight, and cross-portfolio infrastructure are managed centrally,
+        so each venture can focus on its own market without re-solving problems the
+        group has already solved.
+      </p>
+    </div>
+
+    <div class="lg:col-span-7 grid sm:grid-cols-3 gap-6">
+      <div class="fade-up bg-navy-700/50 border border-white/10 rounded-md p-7">
+        <span class="mono-tag text-xs text-emerald-light">[ STA ]</span>
+        <h3 class="mt-4 font-display font-semibold text-xl text-paper">Stability</h3>
+        <p class="mt-3 text-sm text-navy-100/75 leading-relaxed">
+          Conservative capital management and diversified revenue across four independent
+          verticals reduce exposure to any single market cycle.
+        </p>
+      </div>
+      <div class="fade-up bg-navy-700/50 border border-white/10 rounded-md p-7">
+        <span class="mono-tag text-xs text-emerald-light">[ INV ]</span>
+        <h3 class="mt-4 font-display font-semibold text-xl text-paper">Innovation</h3>
+        <p class="mt-3 text-sm text-navy-100/75 leading-relaxed">
+          Engineering-first culture, incubated at KOV's core IT practice and applied to
+          every subsidiary product roadmap.
+        </p>
+      </div>
+      <div class="fade-up bg-navy-700/50 border border-white/10 rounded-md p-7">
+        <span class="mono-tag text-xs text-emerald-light">[ REL ]</span>
+        <h3 class="mt-4 font-display font-semibold text-xl text-paper">Reliability</h3>
+        <p class="mt-3 text-sm text-navy-100/75 leading-relaxed">
+          Enterprise-grade infrastructure and consistent operating standards across every
+          brand customers and partners interact with.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAREERS & PARTNERSHIPS ============ -->
+<section id="careers" class="bg-white">
+  <div class="grid lg:grid-cols-2">
+
+    <!-- Careers -->
+    <div class="fade-up bg-navy-900 text-paper px-6 lg:px-16 py-20 lg:py-28 flex flex-col justify-center">
+      <span class="mono-tag text-[11px] uppercase tracking-widest2 text-emerald-light">Careers</span>
+      <h2 class="mt-4 font-display font-semibold text-3xl lg:text-4xl tracking-tight">
+        Build the future across our ecosystem.
+      </h2>
+      <p class="mt-5 text-navy-100/80 leading-relaxed max-w-md">
+        One application, four ventures. Our talent teams hire across KOV Enterprises,
+        Lead Klip, MHTCETsimu.in, and KOV Travels — matching engineers, operators, and
+        specialists to the subsidiary where they'll do their best work.
+      </p>
+      <ul class="mt-8 space-y-3 max-w-md">
+        <li class="flex items-center gap-3 text-sm text-navy-100/80">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-light shrink-0"></span>
+          Engineering, product, and design roles across all verticals
+        </li>
+        <li class="flex items-center gap-3 text-sm text-navy-100/80">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-light shrink-0"></span>
+          Operations and field roles for EdTech and Transit
+        </li>
+        <li class="flex items-center gap-3 text-sm text-navy-100/80">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-light shrink-0"></span>
+          Cross-portfolio mobility once you're inside the group
+        </li>
+      </ul>
+      <a href="#contact" class="mt-10 inline-flex w-fit items-center gap-2 bg-emerald hover:bg-emerald-light text-paper px-7 py-3.5 text-sm font-medium rounded-sm transition-colors">
+        View Open Roles
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+
+    <!-- Partnerships -->
+    <div class="fade-up bg-paper px-6 lg:px-16 py-20 lg:py-28 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-navy-900/10">
+      <span class="mono-tag text-[11px] uppercase tracking-widest2 text-emerald">Partnerships &amp; M&amp;A</span>
+      <h2 class="mt-4 font-display font-semibold text-3xl lg:text-4xl tracking-tight text-navy-900">
+        Partner with the portfolio.
+      </h2>
+      <p class="mt-5 text-navy-500 leading-relaxed max-w-md">
+        We work with B2B partners, distributors, and enterprise clients across every
+        subsidiary, and evaluate select acquisition and joint-venture opportunities that
+        align with our long-term holding strategy.
+      </p>
+      <ul class="mt-8 space-y-3 max-w-md">
+        <li class="flex items-center gap-3 text-sm text-navy-500">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald shrink-0"></span>
+          B2B integrations and enterprise service agreements
+        </li>
+        <li class="flex items-center gap-3 text-sm text-navy-500">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald shrink-0"></span>
+          Institutional partnerships for EdTech distribution
+        </li>
+        <li class="flex items-center gap-3 text-sm text-navy-500">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald shrink-0"></span>
+          M&amp;A and joint-venture inquiries for the holding company
+        </li>
+      </ul>
+      <a href="#contact" class="mt-10 inline-flex w-fit items-center gap-2 border border-navy-900/20 hover:border-emerald text-navy-900 px-7 py-3.5 text-sm font-medium rounded-sm transition-colors">
+        Start a Conversation
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CONTACT & FOOTER ============ -->
+<section id="contact" class="bg-navy-950 py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-16">
+
+    <div class="lg:col-span-5 fade-up">
+      <span class="mono-tag text-[11px] uppercase tracking-widest2 text-emerald-light">Contact</span>
+      <h2 class="mt-4 font-display font-semibold text-4xl text-paper tracking-tight">
+        Talk to the holding company.
+      </h2>
+      <p class="mt-5 text-navy-100/75 leading-relaxed max-w-md">
+        For subsidiary-specific support, please reach out to that brand directly. This
+        channel is reserved for corporate, governance, partnership, and press inquiries
+        addressed to KOV Enterprises LLP.
+      </p>
+
+      <div class="mt-10 space-y-5">
+        <div class="flex items-start gap-4">
+          <svg class="w-5 h-5 text-emerald-light mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <div>
+            <p class="text-sm text-paper">corporate@koventerprises.in</p>
+            <p class="text-xs text-navy-200 mt-0.5">Corporate &amp; governance inquiries</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <svg class="w-5 h-5 text-emerald-light mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <div>
+            <p class="text-sm text-paper">Registered Office — Mumbai, Maharashtra, India</p>
+            <p class="text-xs text-navy-200 mt-0.5">Serving the Mumbai · Pune corridor</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 fade-up">
+      <form id="contact-form" class="bg-navy-700/40 border border-white/10 rounded-md p-8 lg:p-10">
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div>
+            <label for="name" class="mono-tag text-[10px] uppercase tracking-widest2 text-navy-200">Full Name</label>
+            <input required type="text" id="name" name="name" class="mt-2 w-full bg-navy-900 border border-white/10 focus:border-emerald-light rounded-sm px-4 py-3 text-sm text-paper placeholder:text-navy-300 outline-none transition-colors" placeholder="Jane Doe">
+          </div>
+          <div>
+            <label for="email" class="mono-tag text-[10px] uppercase tracking-widest2 text-navy-200">Email</label>
+            <input required type="email" id="email" name="email" class="mt-2 w-full bg-navy-900 border border-white/10 focus:border-emerald-light rounded-sm px-4 py-3 text-sm text-paper placeholder:text-navy-300 outline-none transition-colors" placeholder="jane@company.com">
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <label for="company" class="mono-tag text-[10px] uppercase tracking-widest2 text-navy-200">Company (optional)</label>
+          <input type="text" id="company" name="company" class="mt-2 w-full bg-navy-900 border border-white/10 focus:border-emerald-light rounded-sm px-4 py-3 text-sm text-paper placeholder:text-navy-300 outline-none transition-colors" placeholder="Company name">
+        </div>
+
+        <div class="mt-6">
+          <label for="interest" class="mono-tag text-[10px] uppercase tracking-widest2 text-navy-200">Reason for Contact</label>
+          <select id="interest" name="interest" class="mt-2 w-full bg-navy-900 border border-white/10 focus:border-emerald-light rounded-sm px-4 py-3 text-sm text-paper outline-none transition-colors">
+            <option>Corporate / Governance Inquiry</option>
+            <option>Partnership or B2B Inquiry</option>
+            <option>M&amp;A / Investment Inquiry</option>
+            <option>Careers</option>
+            <option>Press &amp; Media</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="mt-6">
+          <label for="message" class="mono-tag text-[10px] uppercase tracking-widest2 text-navy-200">Message</label>
+          <textarea required id="message" name="message" rows="4" class="mt-2 w-full bg-navy-900 border border-white/10 focus:border-emerald-light rounded-sm px-4 py-3 text-sm text-paper placeholder:text-navy-300 outline-none transition-colors resize-none" placeholder="Tell us a bit about your inquiry..."></textarea>
+        </div>
+
+        <button type="submit" class="mt-8 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald hover:bg-emerald-light text-paper px-8 py-3.5 text-sm font-medium rounded-sm transition-colors">
+          Send Inquiry
+        </button>
+
+        <p id="form-success" class="hidden mt-4 text-sm text-emerald-light">
+          Thank you — your inquiry has been recorded. Our corporate team will respond shortly.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 mt-20 pt-10 border-t border-white/10">
+    <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-10">
+      <div class="max-w-md">
+        <div class="flex items-baseline gap-2">
+          <span class="font-display font-semibold text-xl text-paper">KOV</span>
+          <span class="mono-tag text-[10px] text-emerald-light uppercase">Enterprises LLP</span>
+        </div>
+        <p class="mt-4 text-xs text-navy-300 leading-relaxed">
+          KOV Enterprises LLP is a Limited Liability Partnership registered under the
+          Limited Liability Partnership Act, 2008 (India). LLPIN: [To be inserted] ·
+          Registered Office: Mumbai, Maharashtra, India. All subsidiary brands referenced
+          on this site — KOV Enterprises, Lead Klip, MHTCETsimu.in, and KOV Travels —
+          operate under their own respective terms of service.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-10">
+        <div>
+          <p class="mono-tag text-[10px] uppercase tracking-widest2 text-navy-300">Ecosystem</p>
+          <ul class="mt-4 space-y-2 text-sm text-navy-100/75">
+            <li><a href="#ecosystem" class="hover:text-emerald-light transition-colors">KOV Enterprises</a></li>
+            <li><a href="#ecosystem" class="hover:text-emerald-light transition-colors">Lead Klip</a></li>
+            <li><a href="#ecosystem" class="hover:text-emerald-light transition-colors">MHTCETsimu.in</a></li>
+            <li><a href="#ecosystem" class="hover:text-emerald-light transition-colors">KOV Travels</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mono-tag text-[10px] uppercase tracking-widest2 text-navy-300">Company</p>
+          <ul class="mt-4 space-y-2 text-sm text-navy-100/75">
+            <li><a href="#governance" class="hover:text-emerald-light transition-colors">Governance</a></li>
+            <li><a href="#careers" class="hover:text-emerald-light transition-colors">Careers</a></li>
+            <li><a href="#contact" class="hover:text-emerald-light transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mono-tag text-[10px] uppercase tracking-widest2 text-navy-300">Legal</p>
+          <ul class="mt-4 space-y-2 text-sm text-navy-100/75">
+            <li><a href="#" class="hover:text-emerald-light transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-emerald-light transition-colors">Terms of Use</a></li>
+            <li><a href="#" class="hover:text-emerald-light transition-colors">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-navy-300">© <span id="year"></span> KOV Enterprises LLP. All rights reserved.</p>
+      <p class="mono-tag text-[10px] uppercase tracking-widest2 text-navy-400">Mumbai · Pune · India</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuBars = document.querySelectorAll('.menu-bar');
+
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBars[0].style.transform = 'none';
+    menuBars[1].style.opacity = '1';
+    menuBars[2].style.transform = 'none';
+  }
+
+  menuBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) {
+      menuBars[0].style.transform = 'translateY(6.5px) rotate(45deg)';
+      menuBars[1].style.opacity = '0';
+      menuBars[2].style.transform = 'translateY(-6.5px) rotate(-45deg)';
+    } else {
+      closeMenu();
+    }
+  });
+
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  // Scroll-spy for desktop nav
+  const sections = ['top', 'ecosystem', 'governance', 'careers', 'contact'];
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) spyObserver.observe(el);
+  });
+
+  // Fade-up on scroll
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+  // Animated counters
+  const counters = document.querySelectorAll('.counter');
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.target, 10);
+      const duration = 1200;
+      const start = performance.now();
+
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target);
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      countObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(el => countObserver.observe(el));
+
+  // Contact form (client-side only demo handler)
+  const form = document.getElementById('contact-form');
+  const success = document.getElementById('form-success');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    success.classList.remove('hidden');
+    form.reset();
+    setTimeout(() => success.classList.add('hidden'), 6000);
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
